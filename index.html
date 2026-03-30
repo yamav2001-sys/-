@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Родословная — офлайн</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Родословная</div>
+    <input id="searchInput" type="search" placeholder="Поиск по людям..." />
+
+    <label>Вид:
+      <select id="viewModeSelect">
+        <option value="cards">Карточки</option>
+        <option value="symbols">Генетические символы</option>
+      </select>
+    </label>
+
+    <label>Формат дат:
+      <select id="dateFormatSelect">
+        <option value="numeric">05.12.2001</option>
+        <option value="monthYear">июль 2001</option>
+        <option value="fullText">5 июля 2001</option>
+      </select>
+    </label>
+
+    <div class="menu-wrap">
+      <button id="fileMenuBtn">Файл ▾</button>
+      <div id="fileMenu" class="menu hidden">
+        <button data-action="new">Новый</button>
+        <button data-action="open">Открыть JSON</button>
+        <button data-action="save-json">Сохранить JSON</button>
+        <button data-action="save-excel">Сохранить Excel (TSV)</button>
+        <button data-action="save-svg">Сохранить SVG</button>
+        <button data-action="save-png">Сохранить PNG</button>
+        <button data-action="print">Печать</button>
+      </div>
+    </div>
+
+    <div class="zoom-controls">
+      <button id="zoomOutBtn">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomInBtn">+</button>
+      <button id="zoomResetBtn">100%</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h3>Выбранная карточка</h3>
+        <div id="miniInfo" class="mini-info">Ничего не выбрано</div>
+      </section>
+
+      <section class="panel">
+        <h3>Мини-карта</h3>
+        <canvas id="miniMap" width="280" height="180"></canvas>
+      </section>
+
+      <section class="panel">
+        <h3>Дизайн карточек</h3>
+        <label>Цвет фона <input type="color" id="cardBgColor" value="#b8d6ea" /></label>
+        <label>Цвет границы <input type="color" id="cardBorderColor" value="#5f87a3" /></label>
+        <label>Толщина границы <input type="range" min="1" max="5" id="cardBorderWidth" value="1" /></label>
+        <button id="previewStyleBtn">Предпросмотр</button>
+        <button id="applyStyleBtn">Применить ко всем</button>
+      </section>
+
+      <section class="panel">
+        <h3>Инструкция</h3>
+        <ul>
+          <li>Двойной клик по карточке — редактировать.</li>
+          <li>Быстрые действия в окне человека.</li>
+          <li>Колёсико мыши или кнопки — масштаб.</li>
+          <li>Автосохранение включено.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="workspace-wrap">
+      <div id="workspaceViewport" class="workspace-viewport">
+        <div id="workspace" class="workspace">
+          <svg id="linksLayer"></svg>
+          <div id="cardsLayer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="personModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h2 id="modalTitle">Карточка человека</h2>
+      <div class="modal-grid">
+        <label>ФИО <input id="personName" type="text" /></label>
+        <label>Пол
+          <select id="personGender">
+            <option value="unknown">Не указан</option>
+            <option value="male">Мужской</option>
+            <option value="female">Женский</option>
+          </select>
+        </label>
+        <label>Дата рождения <input id="personBirth" type="text" placeholder="дд.мм.гггг / мм.гггг / гггг" /></label>
+        <label>Дата смерти <input id="personDeath" type="text" placeholder="дд.мм.гггг / мм.гггг / гггг" /></label>
+      </div>
+      <label>Заметка <textarea id="personNote" rows="3"></textarea></label>
+
+      <div class="quick-actions">
+        <button data-q="add-mother">Добавить мать</button>
+        <button data-q="add-father">Добавить отца</button>
+        <button data-q="add-sibling">Добавить брата/сестру</button>
+        <button data-q="add-spouse">Добавить супруга</button>
+        <button data-q="add-child">Добавить ребёнка</button>
+        <button data-q="set-root">Сделать главным</button>
+      </div>
+
+      <fieldset class="toggles">
+        <legend>Показывать в карточке</legend>
+        <label><input type="checkbox" id="showNameChk" checked /> ФИО</label>
+        <label><input type="checkbox" id="showDatesChk" checked /> Даты</label>
+        <label><input type="checkbox" id="showRelationChk" checked /> Подпись родства</label>
+      </fieldset>
+
+      <div id="personRelations" class="relations-box"></div>
+
+      <div class="modal-actions">
+        <button id="deletePersonBtn" class="danger">Удалить</button>
+        <button id="closeModalBtn">Закрыть</button>
+        <button id="savePersonBtn" class="primary">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="hiddenFileInput" type="file" accept="application/json" class="hidden" />
+  <script src="script.js"></script>
+</body>
+</html>
